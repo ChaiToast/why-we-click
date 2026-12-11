@@ -74,14 +74,26 @@ function lean(r: Reason) {
   return share > 0.5 === r.onWinner ? 1 : -1;
 }
 
+/** "the one clue", "both clues", "all three clues" for the clues listed below a reveal. */
+const CLUES = ["no clues", "the one clue", "both clues", "all three clues"];
+const WORD = ["no", "one", "two", "three"];
+
+/** One line on whether the clues below pointed to the winner, with how many went each way. */
 function summary(list: Reason[]) {
-  const leans = list.map(lean).filter((l) => l !== 0);
-  if (leans.length === 0)
-    return "Nothing we can count leans either way here. Look at the two thumbnails: we do not score those.";
-  if (leans.every((l) => l === 1)) return "The usual leans pointed to the winner.";
-  if (leans.every((l) => l === -1))
-    return "The usual leans pointed the other way, so this one was an upset.";
-  return "The signals disagreed on this one.";
+  const leans = list.map(lean);
+  const toWinner = leans.filter((l) => l === 1).length;
+  const toOther = leans.filter((l) => l === -1).length;
+  if (toWinner + toOther === 0)
+    return "None of the clues we track gave either video a real edge here. The thumbnails may have decided it, and we don't score those.";
+  if (toOther === 0) {
+    const which = toWinner === list.length ? CLUES[toWinner] : `${WORD[toWinner]} of the ${WORD[list.length]} clues`;
+    return `This one went to form: ${which} below pointed to the winner.`;
+  }
+  if (toWinner === 0) {
+    const which = toOther === list.length ? CLUES[toOther] : `${WORD[toOther]} of the ${WORD[list.length]} clues`;
+    return `This one was an upset: ${which} below pointed to the other video.`;
+  }
+  return `The clues disagreed: ${WORD[toWinner]} pointed to the winner and ${WORD[toOther]} to the other video.`;
 }
 
 interface Pick {
@@ -309,7 +321,12 @@ export function Game() {
                   <li key={r.key}>
                     {r.text} Across {r.rate.pairs} pairs like that, {r.subject} won{" "}
                     {pct(r.rate.win_share)}
-                    {lean(r) === 0 ? ", close to a coin flip" : ""}.{" "}
+                    {lean(r) === 0
+                      ? ", close to a coin flip, so this clue doesn't point either way"
+                      : lean(r) === 1
+                        ? ", so this clue pointed to the winner"
+                        : ", so this clue pointed to the other video"}
+                    .{" "}
                     {FEATURE_META[r.key]?.concept && (
                       <Link
                         href={`/field-guide#${FEATURE_META[r.key].concept}`}
