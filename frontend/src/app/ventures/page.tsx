@@ -161,10 +161,14 @@ export default function VenturesPage() {
     <div className="space-y-6">
       <section className="rounded-2xl overflow-hidden border border-hairline bg-white p-5 sm:p-6">
         <h1 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-          The businesses behind the videos
+          How a YouTube channel became a consumer company
         </h1>
-        <p className="text-sm text-inkMuted mt-2 max-w-3xl">
-          Pick a business to see every video that mentions it, how those videos did, and what has been publicly reported.
+        <p className="text-inkMuted mt-2 max-w-3xl">
+          Chocolate, lunch kits, a phone network, a banking app and a TV show, all sold to the same
+          audience. Pick a business to see every video that mentions it, how those videos did
+          against the uploads around them, and what has been publicly reported. For the revenue and
+          losses behind it, see{" "}
+          <a href="/money/" className="text-stage font-semibold underline">where the money comes from</a>.
         </p>
 
 

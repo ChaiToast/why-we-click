@@ -1,0 +1,24 @@
+# Netlify headers for the static site (copied into dist/ by the build).
+# Netlify's CDN caches every file until the next deploy; these set browser caching too.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Script and style files have content hashes in their names, so they never change.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Data, PDFs and the social image change only when the site is rebuilt.
+/data/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/kits/*
+  Cache-Control: public, max-age=86400
+/opengraph-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400
+/twitter-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400

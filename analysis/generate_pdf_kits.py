@@ -1,4 +1,4 @@
-"""Generate 7 print-grade A4 operator PDF kits from live gtm_archive.db metrics via Playwright."""
+"""Generate the seven printable PDF briefs from gtm_archive.db, in plain language, via Playwright."""
 
 from __future__ import annotations
 
@@ -15,7 +15,6 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from backend.redact import strip_spoken_quotes
 from scraper.db import DB_PATH, ROOT_DIR
 
 KITS_DIR = ROOT_DIR / "frontend" / "public" / "kits"
@@ -25,147 +24,80 @@ BASE_CSS = """
 @page { size: A4; margin: 13mm 14mm; }
 * { box-sizing: border-box; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
-  color: #111111;
+  font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #1A1445;
   background: #ffffff;
   font-size: 10pt;
   line-height: 1.45;
   margin: 0;
 }
 .masthead {
-  background: #F7F5F0;
-  border: 1px solid #111111;
-  padding: 12px 14px;
+  background: #3D2FE0;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 14px 16px;
   margin-bottom: 14px;
 }
 .tag {
   display: inline-block;
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 7.5pt;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  background: #111111;
-  color: #F7F5F0;
-  padding: 2px 6px;
+  font-size: 8pt;
+  font-weight: 700;
+  background: #FFC933;
+  color: #1A1445;
+  border-radius: 99px;
+  padding: 2px 8px;
 }
-.tag-red { background: #D9381E; color: #FFFFFF; }
-h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 20pt;
-  line-height: 1.15;
-  margin: 8px 0 4px 0;
-}
-h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 13pt;
-  margin: 14px 0 6px 0;
-  padding-bottom: 3px;
-  border-bottom: 1px solid #111111;
-}
-.subtitle {
-  font-size: 9.5pt;
-  color: #57534E;
-  margin: 0;
-}
+.tag-alt { background: #FFFFFF; }
+.for { font-size: 8.5pt; opacity: 0.85; margin-left: 6px; }
+h1 { font-size: 21pt; line-height: 1.1; margin: 8px 0 4px 0; letter-spacing: -0.01em; }
+h2 { font-size: 13pt; margin: 16px 0 6px 0; padding-bottom: 3px; border-bottom: 2px solid #1A1445; }
+.subtitle { font-size: 10.5pt; opacity: 0.9; margin: 0; }
+.lede { font-size: 10.5pt; margin: 0 0 10px 0; }
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid #111111;
-  background: #D8D3C8;
-  gap: 1px;
+  gap: 6px;
   margin-bottom: 12px;
 }
-.kpi-cell {
-  background: #F7F5F0;
-  padding: 8px 10px;
-}
-.kpi-label {
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 7pt;
-  text-transform: uppercase;
-  color: #57534E;
-}
-.kpi-val {
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 14pt;
-  font-weight: 700;
-  margin-top: 2px;
-}
-.kpi-sub {
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 7pt;
-  color: #57534E;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 8px 0 12px 0;
-  font-size: 8.5pt;
-}
-th, td {
-  border: 1px solid #D8D3C8;
-  padding: 5px 7px;
-  text-align: left;
-  vertical-align: top;
-}
-th {
-  background: #F7F5F0;
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 7.5pt;
-  text-transform: uppercase;
-  color: #57534E;
-  border-bottom: 1px solid #111111;
-}
-.mono { font-family: "SFMono-Regular", Menlo, monospace; font-variant-numeric: tabular-nums; }
-.num { text-align: right; font-family: "SFMono-Regular", Menlo, monospace; font-variant-numeric: tabular-nums; }
-.box {
-  border: 1px solid #111111;
-  background: #F7F5F0;
-  padding: 10px 12px;
-  margin: 10px 0;
-  page-break-inside: avoid;
-}
+.kpi-cell { background: #F1F2FB; border-radius: 8px; padding: 8px 10px; }
+.kpi-label { font-size: 7.5pt; color: #4B4670; }
+.kpi-val { font-size: 15pt; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 7.5pt; color: #4B4670; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.5pt; }
+th, td { border-bottom: 1px solid #DCDDEE; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { font-size: 8pt; color: #4B4670; border-bottom: 1.5px solid #1A1445; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.box { background: #F1F2FB; border-radius: 8px; padding: 10px 12px; margin: 10px 0; page-break-inside: avoid; }
+.note { font-size: 8.5pt; color: #4B4670; }
 .worksheet {
-  border: 1.5px solid #111111;
-  background: #FFFFFF;
+  border: 2px solid #3D2FE0;
+  border-radius: 10px;
   padding: 11px 13px;
   margin-top: 12px;
   page-break-inside: avoid;
 }
-.worksheet h3 {
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 8.5pt;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0 0 6px 0;
-  color: #D9381E;
-}
-.check-item {
-  display: flex;
-  gap: 8px;
-  margin: 5px 0;
-  font-size: 8.5pt;
-}
-.checkbox {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  border: 1px solid #111111;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
+.worksheet h3 { font-size: 10.5pt; margin: 0 0 6px 0; color: #3D2FE0; }
+.check-item { display: flex; gap: 8px; margin: 6px 0; font-size: 9pt; }
+.checkbox { display: inline-block; width: 11px; height: 11px; border: 1.5px solid #1A1445; border-radius: 2px; flex-shrink: 0; margin-top: 2px; }
+.blank { display: inline-block; min-width: 70px; border-bottom: 1px solid #1A1445; }
 .footer {
   margin-top: 14px;
   padding-top: 6px;
-  border-top: 1px solid #D8D3C8;
-  font-family: "SFMono-Regular", Menlo, monospace;
-  font-size: 7pt;
-  color: #57534E;
+  border-top: 1px solid #DCDDEE;
+  font-size: 7.5pt;
+  color: #4B4670;
   display: flex;
   justify-content: space-between;
+  gap: 12px;
 }
 .page-break { page-break-before: always; }
 """
+
+FORTUNE_URL = "https://fortune.com/2025/03/11/youtube-biggest-star-mrbeast-makes-more-money-chocolate-videos/"
+
+# Assumptions for the worked payback example. They match the Money page on the site.
+VIDEO_COST = 3_500_000  # middle of the reported $3-4M per main-channel video
+PROFIT_PER_ORDER = 4.0  # assumed profit per chocolate order after costs
 
 
 def fmt_compact(n: float | int | None) -> str:
@@ -299,7 +231,23 @@ def collect_snapshot() -> dict[str, Any]:
                     utm_links += 1
                 dom_counts[lnk.get("domain") or ""] += 1
 
+        eras = {}
+        for label, lo, hi in (("2017", "2017", "2017"), ("2022–23", "2022", "2023"), ("2024–26", "2024", "2026")):
+            rows = conn.execute(
+                "SELECT vm.monetization_class AS m, v.view_count AS vc FROM videos v JOIN video_metrics vm ON v.video_id=vm.video_id WHERE substr(v.upload_date,1,4) BETWEEN ? AND ?",
+                (lo, hi),
+            ).fetchall()
+            own = sum(r["m"] in ("owned_venture", "hybrid") for r in rows)
+            eras[label] = {
+                "n": len(rows),
+                "own": own,
+                "hybrid": sum(r["m"] == "hybrid" for r in rows),
+                "share": own / len(rows) if rows else 0,
+                "med_views": statistics.median([r["vc"] for r in rows if r["vc"]]) if rows else 0,
+            }
+
         return {
+            "eras": eras,
             "total_videos": total_videos,
             "total_views": total_views,
             "with_trans": with_trans,
@@ -317,42 +265,82 @@ def collect_snapshot() -> dict[str, Any]:
         conn.close()
 
 
-def wrap_doc(code: str, tier: str, title: str, subtitle: str, body: str) -> str:
-    tag_cls = "tag tag-red" if "DISCOVERED" in tier else "tag"
+KITS = {
+    "loss-leader-attention-arbitrage-formula": {
+        "code": "Brief 1", "tier": "Core brief", "audience": "For founders and finance leads",
+        "title": "Spend on the show, earn on the shelf",
+        "subtitle": "How videos can pay for a product business, and the sum to check before you try it",
+    },
+    "45-second-hook-placement-blueprint": {
+        "code": "Brief 2", "tier": "Core brief", "audience": "For marketers and creative leads",
+        "title": "Where brand mentions sit in a video",
+        "subtitle": "What the timing data shows, and what it cannot",
+    },
+    "creator-to-holding-company-moat": {
+        "code": "Brief 3", "tier": "Core brief", "audience": "For investors and strategy teams",
+        "title": "From creator to holding company",
+        "subtitle": "How one audience was turned into a dozen businesses, and what to check before backing the next one",
+    },
+    "808-video-empirical-executive-monograph": {
+        "code": "Brief 4", "tier": "Core brief", "audience": "For anyone who wants the whole picture",
+        "title": "The full report: 808 videos, one method",
+        "subtitle": "How every number on Why We Click was worked out, and what it found",
+    },
+    "sponsor-to-owned-brand-replacement": {
+        "code": "Brief 5", "tier": "Extra finding", "audience": "For investors and media teams",
+        "title": "From sponsors to own brands",
+        "subtitle": "How the channel swapped other companies' ads for its own products, 2017 to 2026",
+    },
+    "mid-roll-native-retention-arbitrage": {
+        "code": "Brief 6", "tier": "Extra finding", "audience": "For marketers and brand teams",
+        "title": "The early-ad myth",
+        "subtitle": "How a confident conclusion falls apart on a small sample",
+    },
+    "outbound-funnel-utm-attribution-audit": {
+        "code": "Brief 7", "tier": "Extra finding", "audience": "For growth and analytics teams",
+        "title": "How video descriptions send people to shops",
+        "subtitle": "What thousands of description links show about tracking where buyers come from",
+    },
+}
+
+
+def wrap_doc(slug: str, body: str) -> str:
+    k = KITS[slug]
+    tag_cls = "tag" if k["tier"] == "Core brief" else "tag tag-alt"
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><style>{BASE_CSS}</style></head>
+<head><meta charset="utf-8"><title>{html.escape(k['title'])}</title><style>{BASE_CSS}</style></head>
 <body>
   <div class="masthead">
-    <span class="{tag_cls}">{html.escape(code)} // {html.escape(tier)}</span>
-    <span class="tag" style="margin-left:6px;">N = 808 @MRBEAST UPLOADS</span>
-    <h1>{html.escape(title)}</h1>
-    <p class="subtitle">{html.escape(subtitle)}</p>
+    <span class="{tag_cls}">{html.escape(k['code'])} · {html.escape(k['tier'])}</span>
+    <span class="for">{html.escape(k['audience'])}</span>
+    <h1>{html.escape(k['title'])}</h1>
+    <p class="subtitle">{html.escape(k['subtitle'])}</p>
   </div>
   {body}
   <div class="footer">
-    <span>BEAST INDUSTRIES GTM ARCHIVE // EMPIRICAL RESEARCH MONOGRAPH</span>
-    <span>SOURCE: GTM_ARCHIVE.DB (58.45B AGGREGATE VIEWS · 2012–2026)</span>
+    <span>Why We Click: an independent study of 808 @MrBeast uploads. Not affiliated with MrBeast or Beast Industries.</span>
+    <span>Score = views ÷ median of the 10 uploads around it. 1.0 is typical.</span>
   </div>
 </body>
 </html>"""
 
 
 def svg_horizontal_bars(items: list[tuple[str, float, str]], max_val: float, ref_val: float | None = None) -> str:
-    w, row_h, left, right = 540, 26, 175, 55
+    w, row_h, left, right = 540, 26, 190, 55
     h = len(items) * row_h + 24
     inner_w = w - left - right
-    parts = [f'<svg width="100%" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">']
+    parts = [f'<svg width="100%" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">']
     if ref_val is not None:
         rx = left + (ref_val / max_val) * inner_w
-        parts.append(f'<line x1="{rx}" x2="{rx}" y1="6" y2="{h-12}" stroke="#111111" stroke-dasharray="3 2" stroke-width="1"/>')
-        parts.append(f'<text x="{rx+3}" y="12" font-size="8" font-family="monospace" fill="#111111">{ref_val:.1f}x baseline</text>')
+        parts.append(f'<line x1="{rx}" x2="{rx}" y1="6" y2="{h-12}" stroke="#1A1445" stroke-dasharray="3 2" stroke-width="1"/>')
+        parts.append(f'<text x="{rx+3}" y="12" font-size="8" fill="#1A1445">1.0 = typical</text>')
     for idx, (label, val, color) in enumerate(items):
         y = 18 + idx * row_h
         bw = max(2, min(inner_w, (val / max_val) * inner_w))
-        parts.append(f'<text x="{left-8}" y="{y+13}" text-anchor="end" font-size="9" font-family="monospace" fill="#111111">{html.escape(label)}</text>')
-        parts.append(f'<rect x="{left}" y="{y+3}" width="{bw:.1f}" height="14" fill="{color}"/>')
-        parts.append(f'<text x="{left+bw+5:.1f}" y="{y+13}" font-size="9" font-family="monospace" font-weight="bold" fill="#111111">{val:.3f}x</text>')
+        parts.append(f'<text x="{left-8}" y="{y+13}" text-anchor="end" font-size="9" fill="#1A1445">{html.escape(label)}</text>')
+        parts.append(f'<rect x="{left}" y="{y+3}" width="{bw:.1f}" height="14" rx="3" fill="{color}"/>')
+        parts.append(f'<text x="{left+bw+5:.1f}" y="{y+13}" font-size="9" font-weight="bold" fill="#1A1445">{val:.2f}x</text>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -363,189 +351,283 @@ def svg_annual_mix(annual: list[dict[str, Any]]) -> str:
     inner_h = h - pad_b - pad_t
     bar_w = (inner_w / len(annual)) * 0.68
     step = inner_w / len(annual)
-    parts = [f'<svg width="100%" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">']
+    parts = [f'<svg width="100%" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">']
     for i, row in enumerate(annual):
         tot = max(row["total"], 1)
         x = pad_l + i * step + (step - bar_w) / 2
         y_cursor = pad_t + inner_h
-        for key, color in [("owned_venture", "#D9381E"), ("hybrid", "#6D28D9"), ("paid_sponsor", "#1D4ED8"), ("zero_ads", "#D8D3C8")]:
+        for key, color in [("owned_venture", "#3D2FE0"), ("hybrid", "#8C82F0"), ("paid_sponsor", "#FFC933"), ("zero_ads", "#DCDDEE")]:
             seg_h = (row[key] / tot) * inner_h
             y_cursor -= seg_h
             if seg_h > 0:
-                parts.append(f'<rect x="{x:.1f}" y="{y_cursor:.1f}" width="{bar_w:.1f}" height="{seg_h:.1f}" fill="{color}"/>')
+                parts.append(f'<rect x="{x:.1f}" y="{y_cursor:.1f}" width="{bar_w:.1f}" height="{seg_h:.1f}" fill="{color}" stroke="#FFFFFF" stroke-width="1"/>')
         owned_pct = round(((row["owned_venture"] + row["hybrid"]) / tot) * 100)
-        parts.append(f'<text x="{x + bar_w/2:.1f}" y="{pad_t - 4}" text-anchor="middle" font-size="8" font-family="monospace" fill="#111111">{owned_pct}%</text>')
-        parts.append(f'<text x="{x + bar_w/2:.1f}" y="{h - 8}" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#57534E">{row["year"]}</text>')
+        parts.append(f'<text x="{x + bar_w/2:.1f}" y="{pad_t - 4}" text-anchor="middle" font-size="8" fill="#1A1445">{owned_pct}%</text>')
+        parts.append(f'<text x="{x + bar_w/2:.1f}" y="{h - 8}" text-anchor="middle" font-size="8.5" fill="#4B4670">{row["year"]}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
 
-def build_all_kits(snap: dict[str, Any]) -> list[tuple[str, str]]:
-    feast = next(v for v in snap["ventures"] if v["slug"] == "feastables")
-    mid_roll = next(p for p in snap["placements"] if p["format"] == "mid_roll_native")
-    pre_roll = next(p for p in snap["placements"] if p["format"] == "pre_roll_hook")
-    center = next(p for p in snap["placements"] if p["format"] == "challenge_centerpiece")
-    end_cta = next(p for p in snap["placements"] if p["format"] == "end_screen_cta")
+LEGEND = (
+    '<p class="note">Each bar is one year of uploads. Dark: own brand only. Light purple: own brand and a sponsor. '
+    "Yellow: sponsor only. Grey: no brand found. The number on top is the share with an own brand.</p>"
+)
 
-    # 1. Core Kit 01
-    kit1_body = f"""
-    <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">Feastables Exposed Views</div><div class="kpi-val">{fmt_compact(feast['views'])}</div><div class="kpi-sub">Across {feast['videos']} uploads</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Feastables Median RPI</div><div class="kpi-val">{feast['med_rpi']:.3f}x</div><div class="kpi-sub">Versus neighbouring uploads</div></div>
-      <div class="kpi-cell"><div class="kpi-label">2024–26 Median Views</div><div class="kpi-val">205.7M</div><div class="kpi-sub">~$17 per 1,000 at an assumed $3.5M</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Break-Even CVR (CPG)</div><div class="kpi-val">0.098%</div><div class="kpi-sub">Assumes $28 order · 62% margin</div></div>
-    </div>
-    <h2>1. The Loss-Leader Attention Arbitrage Equation</h2>
-    <div class="box">
-      <div class="mono" style="font-size:9.5pt;font-weight:bold;">Net Owned Value = (Views × CVR × AOV × Gross Margin %) − (Episode Cost − AdSense Recovery)</div>
-      <p style="margin:6px 0 0 0;font-size:9pt;">Illustration with assumed inputs: an episode costing $3.5M that reaches the 2024–2026 median of about 205.7M views costs roughly $17 per thousand views. Conversion, margin and sales are your assumptions; this archive does not measure them.</p>
-    </div>
-    <h2>2. Empirical Owned-Venture Distribution Footprint</h2>
+MONEY_TABLE = f"""
     <table>
-      <thead><tr><th>Venture</th><th>Model</th><th>YT Uploads</th><th class="num">Exposed Views</th><th class="num">Median RPI</th><th>Commercial Scale</th></tr></thead>
+      <thead><tr><th>Figure</th><th>What it is</th><th>Kind of number</th></tr></thead>
       <tbody>
-        {''.join(f"<tr><td><strong>{html.escape(v['name'])}</strong></td><td class='mono'>{v['category']}</td><td class='num'>{v['videos']}</td><td class='num'>{fmt_compact(v['views'])}</td><td class='num'>{v['med_rpi'] if v['med_rpi'] else '—'}</td><td style='font-size:8pt;'>{html.escape(', '.join(f'{k}: {val}' for k,val in list(v['key_metrics'].items())[:2]))}</td></tr>" for v in snap['ventures'][:7])}
+        <tr><td><strong>About $250M</strong></td><td>Feastables chocolate sales in 2024, with more than $20M profit</td><td>Reported result</td></tr>
+        <tr><td><strong>Almost −$80M</strong></td><td>2024 loss of the media business (YouTube and the Amazon show), on similar sales</td><td>Reported result</td></tr>
+        <tr><td><strong>Almost −$60M</strong></td><td>2024 loss for Beast Industries as a whole, its third losing year running</td><td>Reported result</td></tr>
+        <tr><td><strong>$3–4M</strong></td><td>Average cost of one main-channel video</td><td>Reported estimate</td></tr>
+        <tr><td><strong>About $5B</strong></td><td>Valuation after a $300M round in 2024</td><td>Reported estimate</td></tr>
+        <tr><td><strong>About $300M</strong></td><td>Profit the company projected for 2026</td><td>Company projection</td></tr>
       </tbody>
     </table>
+    <p class="note">Source: investor documents and people familiar with them, reported by Bloomberg in March 2025 and republished by Fortune ({FORTUNE_URL}). The company publishes no audited accounts, other outlets report different totals, and the projection may not have been met.</p>
+"""
+
+
+CATEGORY = {"cpg": "Consumer goods", "media_software": "Media and software", "philanthropy": "Charity", "fintech": "Finance"}
+
+
+def category(c: str | None) -> str:
+    return CATEGORY.get(c or "", (c or "").replace("_", " ").capitalize())
+
+
+def score(x: float | None) -> str:
+    return f"{x:.2f}x" if x is not None else "n/a"
+
+
+def pct(x: float | None) -> str:
+    return f"{round((x or 0) * 100)}%"
+
+
+def build_all_kits(snap: dict[str, Any], guide: dict[str, Any]) -> dict[str, str]:
+    feast = next(v for v in snap["ventures"] if v["slug"] == "feastables")
+    place = {p["format"]: p for p in snap["placements"]}
+    mid_roll, pre_roll, center, end_cta, desc_only = (
+        place["mid_roll_native"], place["pre_roll_hook"], place["challenge_centerpiece"], place["end_screen_cta"], place["description_only"],
+    )
+    eras = snap["eras"]
+    recent = eras["2024–26"]
+    views_recent = recent["med_views"]
+    orders = VIDEO_COST / PROFIT_PER_ORDER
+    buy_share = orders / views_recent
+    cls = snap["cls_stats"]
+    w = guide["win_rates"]
+    bitly = dict(snap["top_domains"]).get("bit.ly", 0)
+
+    kits: dict[str, str] = {}
+
+    # Brief 1
+    kits["loss-leader-attention-arbitrage-formula"] = f"""
+    <p class="lede">In 2024 MrBeast's video business lost almost $80 million while his chocolate brand made more than $20 million in profit. The videos work as the marketing budget for the products. This brief shows the sum behind that model, so you can test it on your own product before spending on content.</p>
+    <div class="kpi-grid">
+      <div class="kpi-cell"><div class="kpi-label">Videos promoting Feastables</div><div class="kpi-val">{feast['videos']}</div><div class="kpi-sub">{fmt_compact(feast['views'])} views in total</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Their typical score</div><div class="kpi-val">{score(feast['med_rpi'])}</div><div class="kpi-sub">Against the uploads around them</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Typical views, 2024–26</div><div class="kpi-val">{fmt_compact(views_recent)}</div><div class="kpi-sub">Median main-channel video</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Viewers who must buy</div><div class="kpi-val">{buy_share*100:.2f}%</div><div class="kpi-sub">To repay a $3.5M video at $4 profit an order</div></div>
+    </div>
+    <h2>The sum</h2>
+    <div class="box">
+      <p style="margin:0;font-size:10.5pt;"><strong>Orders needed = cost of the video ÷ profit per order</strong></p>
+      <p style="margin:6px 0 0 0;">A $3.5M video (the middle of the reported $3–4M) and $4 of profit per order needs about {orders:,.0f} orders. At the typical {fmt_compact(views_recent)} views, that is {buy_share*1000:.1f} buyers in every 1,000 viewers. The video cost and views come from the data and reporting; the $4 is an assumption. Repeat buyers, shop sales and sponsor money lower the bar. Buyers who would have bought anyway raise it.</p>
+    </div>
+    <h2>What has been reported</h2>
+    {MONEY_TABLE}
+    <h2>Own brands in the videos</h2>
+    <table>
+      <thead><tr><th>Business</th><th>Type</th><th class="num">Videos</th><th class="num">Views</th><th class="num">Typical score</th></tr></thead>
+      <tbody>
+        {''.join(f"<tr><td><strong>{html.escape(v['name'])}</strong></td><td>{category(v['category'])}</td><td class='num'>{v['videos']}</td><td class='num'>{fmt_compact(v['views'])}</td><td class='num'>{score(v['med_rpi'])}</td></tr>" for v in sorted(snap['ventures'], key=lambda v: -v['views'])[:6])}
+      </tbody>
+    </table>
+    <p class="note">Views show reach, not sales. This data cannot say which videos sold chocolate.</p>
     <div class="worksheet">
-      <h3>How to Use This in Your Work — D2C Attention-to-CAC Worksheet</h3>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Step 1 (Implied CPM):</strong> Divide episode/campaign cost ($) by expected median views (in thousands). Benchmark target: &lt; $20 CPM before AdSense offset.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Step 2 (Contribution Margin Floor):</strong> Compute Gross Profit per Order = AOV × Gross Margin %. If &lt; $15, pair online launch with retail retail-door velocity (Walmart/Target) or bundle upsells (Lunchly).</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Step 3 (Break-Even CVR Gate):</strong> Calculate Break-Even CVR = Net Media Cost ÷ (Views × GP/Order). Require &lt; 0.25% conversion threshold before greenlighting spectacle spend.</span></div>
+      <h3>Worksheet: what is an audience worth to your product?</h3>
+      <div class="check-item"><span class="checkbox"></span><span>Cost of one piece of content: <span class="blank"></span></span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Views you can honestly expect (use your median, not your best): <span class="blank"></span></span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Profit per order after product, shipping and fees: <span class="blank"></span></span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Orders needed = cost ÷ profit per order: <span class="blank"></span>. Share of viewers = orders ÷ views: <span class="blank"></span></span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Is that share believable for your product? If you need more than 1 in 100 viewers to buy, the content has to earn its keep some other way.</span></div>
     </div>
     """
 
-    # 2. Core Kit 02
-    bars_2 = svg_horizontal_bars(
+    # Brief 2
+    bars = svg_horizontal_bars(
         [
-            ("Mid-Roll Native (N=92)", mid_roll["med_rpi"], "#2E5A44"),
-            ("Description-Only (N=74)", next(p for p in snap["placements"] if p["format"] == "description_only")["med_rpi"], "#57534E"),
-            ("End-Screen CTA (N=32)", end_cta["med_rpi"], "#1D4ED8"),
-            ("Centerpiece (N=4)", center["med_rpi"], "#6D28D9"),
-            ("Pre-Roll 0–45s (N=9)", pre_roll["med_rpi"], "#D9381E"),
+            (f"Middle of the video ({mid_roll['count']})", mid_roll["med_rpi"], "#3D2FE0"),
+            (f"Description only ({desc_only['count']})", desc_only["med_rpi"], "#8C82F0"),
+            (f"End of the video ({end_cta['count']})", end_cta["med_rpi"], "#8C82F0"),
+            (f"The video is the ad ({center['count']})", center["med_rpi"], "#FFC933"),
+            (f"First 45 seconds ({pre_roll['count']})", pre_roll["med_rpi"], "#FFC933"),
         ],
         max_val=1.4,
         ref_val=1.0,
     )
-    kit2_body = f"""
+    kits["45-second-hook-placement-blueprint"] = f"""
+    <p class="lede">The largest group of brand mentions on this channel sits near the middle of a video, after the viewer is hooked. This brief shows where {snap['total_ints']} brand placements fall and how those videos did against the uploads around them. It cannot tell you where you should put yours: placement was never tested at random.</p>
     <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">Pre-Roll Median RPI</div><div class="kpi-val" style="color:#D9381E;">{pre_roll['med_rpi']:.3f}x</div><div class="kpi-sub">Med start {fmt_ts(pre_roll['med_start'])} (5.0%)</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Mid-Roll Median RPI</div><div class="kpi-val" style="color:#2E5A44;">{mid_roll['med_rpi']:.3f}x</div><div class="kpi-sub">Med start {fmt_ts(mid_roll['med_start'])} (50.6%)</div></div>
-      <div class="kpi-cell"><div class="kpi-label">End-Screen Median RPI</div><div class="kpi-val">{end_cta['med_rpi']:.3f}x</div><div class="kpi-sub">Med start {fmt_ts(end_cta['med_start'])} (92.5%)</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Early-mention sample</div><div class="kpi-val">{pre_roll['count']}</div><div class="kpi-sub">Too few to compare</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Middle-of-video mentions</div><div class="kpi-val">{mid_roll['count']}</div><div class="kpi-sub">Typically start at {fmt_ts(mid_roll['med_start'])}</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Their typical score</div><div class="kpi-val">{score(mid_roll['med_rpi'])}</div><div class="kpi-sub">1.0 is typical</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Mentions in the first 45s</div><div class="kpi-val">{pre_roll['count']}</div><div class="kpi-sub">Too few to compare</div></div>
+      <div class="kpi-cell"><div class="kpi-label">End-of-video mentions</div><div class="kpi-val">{end_cta['count']}</div><div class="kpi-sub">Typically start at {fmt_ts(end_cta['med_start'])}</div></div>
     </div>
-    <h2>1. Empirical Placement Timing vs. Median RPI (N = {snap['total_ints']} Placements)</h2>
-    {bars_2}
-    <h2>2. Verbatim Hook Architecture Benchmarks</h2>
+    <h2>Typical score by where the brand is mentioned</h2>
+    {bars}
+    <p class="note">Number of placements in brackets. Small groups swing a lot: one hit or flop moves the median.</p>
+    <h2>Examples</h2>
     <table>
-      <thead><tr><th>Format</th><th>Video</th><th>Entity</th><th class="num">Timestamp</th><th class="num">RPI</th><th>How it was detected</th></tr></thead>
+      <thead><tr><th>Where</th><th>Video</th><th>Brand</th><th class="num">Starts at</th><th class="num">Score</th></tr></thead>
       <tbody>
-        {''.join(f"<tr><td class='mono'>{p['format']}</td><td>{html.escape(ex['title'][:34])}</td><td class='mono'>{html.escape(ex['entity_name'])}</td><td class='num'>{fmt_ts(ex['start_sec'])}</td><td class='num'>{ex['rpi_views']:.2f}x</td><td style='font-size:7.5pt;'>{html.escape(strip_spoken_quotes(ex['evidence_text'] or '')[:115])}</td></tr>" for p in (pre_roll, mid_roll, center) for ex in p['top'][:2])}
+        {''.join(f"<tr><td>{label}</td><td>{html.escape(ex['title'][:40])}</td><td>{html.escape(ex['entity_name'])}</td><td class='num'>{fmt_ts(ex['start_sec'])}</td><td class='num'>{score(ex['rpi_views'])}</td></tr>" for label, p in (('First 45 seconds', pre_roll), ('Middle', mid_roll), ('The video is the ad', center)) for ex in p['top'][:2])}
       </tbody>
     </table>
     <div class="worksheet">
-      <h3>How to Use This in Your Work — Pre-Filming Script Audit Scorecard</h3>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Read the sample size first:</strong> {pre_roll['count']} videos mention a brand in the first 45 seconds. Several are 2017 giveaways paid for by the sponsor, so timing, era and format are tangled together.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Test it on your own channel:</strong> Vary where the mention sits across comparable videos and compare retention curves.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Do not copy a median:</strong> Placement was never randomly assigned, so these figures describe what happened, not what caused it.</span></div>
+      <h3>Worksheet: test placement on your own channel</h3>
+      <div class="check-item"><span class="checkbox"></span><span>Pick a set of similar videos and decide the mention's position before you look at results.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Alternate early and middle mentions so time of year and topic don't line up with position.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Compare audience retention at the mention, not total views: most views are decided by the click, before any ad plays.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Track sales or sign-ups per mention, which is what the sponsor is paying for.</span></div>
     </div>
     """
 
-    # 3. Core Kit 03
-    kit3_body = f"""
+    # Brief 3
+    kits["creator-to-holding-company-moat"] = f"""
+    <p class="lede">The @MrBeast channel now sells chocolate, lunch kits, a phone plan, a banking app, a TV show and toys to the same audience. Investors valued the company at about $5 billion in 2024 while it was losing money. This brief maps the businesses, shows how often the videos promote each one, and lists the questions to ask before backing a creator-led company.</p>
     <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">Tracked Ventures</div><div class="kpi-val">{len(snap['ventures'])}</div><div class="kpi-sub">Across 4 business models</div></div>
-      <div class="kpi-cell"><div class="kpi-label">2024–26 Owned+Hybrid</div><div class="kpi-val" style="color:#D9381E;">53.6%</div><div class="kpi-sub">37 of 69 main uploads</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Cumulative CPG Reach</div><div class="kpi-val">{fmt_compact(feast['views'])}</div><div class="kpi-sub">Feastables alone</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Fintech Acquisition</div><div class="kpi-val">7M+ Users</div><div class="kpi-sub">Step acquired Feb 2026</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Businesses tracked</div><div class="kpi-val">{len(snap['ventures'])}</div><div class="kpi-sub">Owned, part-owned or charity</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Own brand in 2024–26 videos</div><div class="kpi-val">{pct(recent['share'])}</div><div class="kpi-sub">{recent['own']} of {recent['n']} uploads</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Feastables reach</div><div class="kpi-val">{fmt_compact(feast['views'])}</div><div class="kpi-sub">Views of videos mentioning it</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Reported valuation</div><div class="kpi-val">$5B</div><div class="kpi-sub">2024, per Bloomberg</div></div>
     </div>
-    <h2>1. The 4-Vertical Holding Company Architecture</h2>
+    <h2>The businesses, grouped by how they make money</h2>
     <table>
-      <thead><tr><th>Vertical</th><th>Portfolio Entities</th><th>Distribution Mechanism</th><th>Value Capture / Multiple</th></tr></thead>
+      <thead><tr><th>Group</th><th>Businesses</th><th>How the videos help</th><th>How it earns</th></tr></thead>
       <tbody>
-        <tr><td><strong>01. High-Velocity CPG</strong></td><td class='mono'>Feastables, Lunchly, ShopMrBeast</td><td>Mid-roll mentions and launch videos, plus retail</td><td>Retail sales (not measured here)</td></tr>
-        <tr><td><strong>02. Fintech &amp; SaaS</strong></td><td class='mono'>Step (Acq. 2026), Viewstats, Beast Mobile</td><td>Description links and mentions</td><td>Subscriptions and banking (not measured here)</td></tr>
-        <tr><td><strong>03. Streaming &amp; IP</strong></td><td class='mono'>Beast Games (Prime), Beast Lab (Moose Toys)</td><td>YouTube qualifier funnels + toy aisle licensing</td><td>$100M+ production subsidy; 50M+ Prime viewers</td></tr>
-        <tr><td><strong>04. Legacy &amp; Philanthropy</strong></td><td class='mono'>MrBeast Burger, Team Trees/Seas/Water</td><td>Creator coalitions &amp; pop-up stunts (QC lesson in VDC suit)</td><td>$57M+ philanthropic halo; direct QA control mandate</td></tr>
+        <tr><td><strong>Food and merch</strong></td><td>Feastables, Lunchly, ShopMrBeast</td><td>Mentions mid-video, launch videos, then shop shelves</td><td>Product sales</td></tr>
+        <tr><td><strong>Money and software</strong></td><td>Viewstats, Beast Mobile, Step</td><td>Description links and mentions</td><td>Subscriptions and fees</td></tr>
+        <tr><td><strong>Shows and toys</strong></td><td>Beast Games, Beast Lab</td><td>YouTube builds the audience for the show and the toy aisle</td><td>Studio deals and licensing</td></tr>
+        <tr><td><strong>Earlier ventures and charity</strong></td><td>MrBeast Burger, Team Trees, Team Seas, Team Water</td><td>Creator coalitions and stunts</td><td>Fundraising; Burger was a licensing deal</td></tr>
+      </tbody>
+    </table>
+    <h2>How often each one appears</h2>
+    <table>
+      <thead><tr><th>Business</th><th class="num">Videos</th><th class="num">Views</th><th class="num">Typical score</th></tr></thead>
+      <tbody>
+        {''.join(f"<tr><td>{html.escape(v['name'])}</td><td class='num'>{v['videos']}</td><td class='num'>{fmt_compact(v['views'])}</td><td class='num'>{score(v['med_rpi'])}</td></tr>" for v in sorted(snap['ventures'], key=lambda v: -v['videos']) if v['videos'])}
       </tbody>
     </table>
     <div class="worksheet">
-      <h3>How to Use This in Your Work — VC &amp; Strategy Diligence Rubric</h3>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Owned vs. Licensed Control:</strong> Did the creator own supply chain &amp; QA (for example Feastables&apos; 2024 reformulation) or outsource ops (MrBeast Burger VDC litigation = brand risk)?</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>CAC Sustainability:</strong> Measure % of organic sales coming from repeat retail / SaaS retention vs. upload-day spikes.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Audience-Product Fit:</strong> Compare brand videos with neighbouring uploads; a difference alone does not show the brand caused it.</span></div>
+      <h3>Worksheet: questions to ask a creator-led company</h3>
+      <div class="check-item"><span class="checkbox"></span><span><strong>Who runs the product?</strong> Does the company control recipe, supply and quality, or license its name to someone else? Licensing is fast, and the name takes the blame when quality slips.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span><strong>Do sales last after the video?</strong> Ask for repeat purchase and shop sales, not upload-day spikes.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span><strong>What does the content cost to keep up?</strong> If the videos lose money, the products have to cover them every year.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span><strong>Does it survive without the face?</strong> What share of sales would remain if the creator stopped posting?</span></div>
     </div>
     """
 
-    # 4. Core Kit 04 (Executive Monograph)
-    kit4_body = f"""
+    # Brief 4
+    kits["808-video-empirical-executive-monograph"] = f"""
+    <p class="lede">Why We Click studies every upload on the @MrBeast channel to ask which videos beat the ones released around them, which popular lessons hold up, and how the videos fund the businesses. This report gathers the method, the main results and their limits in one place.</p>
     <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">Videos Indexed</div><div class="kpi-val">{snap['total_videos']}</div><div class="kpi-sub">{snap['with_trans']} w/ transcripts</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Aggregate Views</div><div class="kpi-val">{fmt_compact(snap['total_views'])}</div><div class="kpi-sub">2012-03 to 2026-11</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Owned Venture RPI</div><div class="kpi-val">{snap['cls_stats']['owned_venture']['med_rpi']:.3f}x</div><div class="kpi-sub">N={snap['cls_stats']['owned_venture']['count']} uploads</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Paid Sponsor RPI</div><div class="kpi-val">{snap['cls_stats']['paid_sponsor']['med_rpi']:.3f}x</div><div class="kpi-sub">N={snap['cls_stats']['paid_sponsor']['count']} uploads</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Videos</div><div class="kpi-val">{snap['total_videos']}</div><div class="kpi-sub">Every upload on the channel</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Views in total</div><div class="kpi-val">{fmt_compact(snap['total_views'])}</div><div class="kpi-sub">At the time of collection</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Brand placements found</div><div class="kpi-val">{snap['total_ints']}</div><div class="kpi-sub">Sponsors and own brands</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Head-to-head pairs</div><div class="kpi-val">{w['longer']['pairs']:,}</div><div class="kpi-sub">Since {guide['since']}</div></div>
     </div>
-    <h2>1. Methodology: Rolling 10-Upload Relative Performance Index (RPI)</h2>
-    <p style="font-size:9pt;">Because @MrBeast baseline viewership expanded from ~145K median views (2012–2016) to ~325.7M (2022–2023) and ~205.7M (2024–2026), raw view comparisons across years are invalid. For every upload <em>i</em>, we compute <strong>RPI = Views<sub>i</sub> / Median(Surrounding 10 Uploads)</strong>. An RPI of 1.00x represents parity with contemporaneous channel velocity.</p>
-    <h2>2. Monetization Class Comparison Across All 808 Videos</h2>
+    <h2>1. The method</h2>
+    <p>The channel grew from thousands of views a video to hundreds of millions, so raw views can't compare a 2017 video with a 2024 one. Each video gets a <strong>score</strong>: its views divided by the median views of the 10 uploads around it. 1.0 is typical for its time; 1.25 or more counts as beating its neighbours.</p>
+    <p>For the title patterns, videos are paired with a similar upload from the same channel, released within 45 days, since {guide['since']}, with at least a 35% gap in views. The question is simply which one won.</p>
+    <h2>2. What wins and what doesn't</h2>
     <table>
-      <thead><tr><th>Monetization Class</th><th class="num">Uploads (N)</th><th class="num">Median RPI</th><th class="num">Mean RPI</th><th>Strategic Interpretation</th></tr></thead>
+      <thead><tr><th>Title pattern</th><th class="num">Pairs</th><th class="num">Won</th><th>Reading</th></tr></thead>
       <tbody>
-        <tr><td><strong>Owned Venture Only</strong></td><td class='num'>{snap['cls_stats']['owned_venture']['count']}</td><td class='num'>{snap['cls_stats']['owned_venture']['med_rpi']:.3f}x</td><td class='num'>{snap['cls_stats']['owned_venture']['avg_rpi']:.3f}x</td><td>Close to neighbouring uploads at the median.</td></tr>
-        <tr><td><strong>Paid 3P Sponsor Only</strong></td><td class='num'>{snap['cls_stats']['paid_sponsor']['count']}</td><td class='num'>{snap['cls_stats']['paid_sponsor']['med_rpi']:.3f}x</td><td class='num'>{snap['cls_stats']['paid_sponsor']['avg_rpi']:.3f}x</td><td>Close to neighbouring uploads at the median. Retention is not measured.</td></tr>
-        <tr><td><strong>Hybrid (Owned + 3P)</strong></td><td class='num'>{snap['cls_stats']['hybrid']['count']}</td><td class='num'>{snap['cls_stats']['hybrid']['med_rpi']:.3f}x</td><td class='num'>{snap['cls_stats']['hybrid']['avg_rpi']:.3f}x</td><td>Carries both a sponsor and an own-brand mention.</td></tr>
-        <tr><td><strong>Zero-Ad Baseline</strong></td><td class='num'>{snap['cls_stats']['zero_ads']['count']}</td><td class='num'>{snap['cls_stats']['zero_ads']['med_rpi']:.3f}x</td><td class='num'>{snap['cls_stats']['zero_ads']['avg_rpi']:.3f}x</td><td>Unmonetized spectacle baseline; mean skewed by early viral hits.</td></tr>
+        <tr><td>Two prices side by side (“$1 vs $1,000,000”)</td><td class="num">{w['contrast']['pairs']}</td><td class="num">{pct(w['contrast']['win_share'])}</td><td>Strong, but few pairs</td></tr>
+        <tr><td>Open ending (“last to”, “survive”, “24 hours”)</td><td class="num">{w['curiosity']['pairs']}</td><td class="num">{pct(w['curiosity']['win_share'])}</td><td>The clearest pattern</td></tr>
+        <tr><td>Something to win or keep</td><td class="num">{w['stakes']['pairs']}</td><td class="num">{pct(w['stakes']['win_share'])}</td><td>Leans to winning</td></tr>
+        <tr><td>A dollar figure or “million”</td><td class="num">{w['salience']['pairs']}</td><td class="num">{pct(w['salience']['win_share'])}</td><td>A coin flip</td></tr>
+        <tr><td>Giving or donating</td><td class="num">{w['reciprocity']['pairs']}</td><td class="num">{pct(w['reciprocity']['win_share'])}</td><td>Usually loses</td></tr>
+        <tr><td>Helping people or animals</td><td class="num">{w['helping']['pairs']}</td><td class="num">{pct(w['helping']['win_share'])}</td><td>Usually loses</td></tr>
       </tbody>
     </table>
-    <div class="worksheet">
-      <h3>Attribution &amp; Verification Stamp</h3>
-      <p style="font-size:8.5pt;margin:0;">Compiled from <strong>{snap['total_videos']}</strong> YouTube metadata JSONs, <strong>{snap['with_trans']}</strong> VTT transcripts (14,568 ChromaDB chunks), and <strong>{snap['total_links']}</strong> audited outbound description links in <code>data/gtm_archive.db</code>.</p>
-    </div>
-    """
-
-    # 5. Discovered Kit 05
-    kit5_body = f"""
-    <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">2017 Owned Share</div><div class="kpi-val">0.0%</div><div class="kpi-sub">7 paid 3P sponsors</div></div>
-      <div class="kpi-cell"><div class="kpi-label">2022–23 Owned+Hybrid</div><div class="kpi-val">32.4%</div><div class="kpi-sub">Feastables retail scale</div></div>
-      <div class="kpi-cell"><div class="kpi-label">2024–26 Owned+Hybrid</div><div class="kpi-val" style="color:#D9381E;">53.6%</div><div class="kpi-sub">37 of 69 uploads</div></div>
-      <div class="kpi-cell"><div class="kpi-label">2024–26 Hybrid Deals</div><div class="kpi-val" style="color:#6D28D9;">17</div><div class="kpi-sub">3P subsidizes 1P CTA</div></div>
-    </div>
-    <h2>1. Year-by-Year Monetization Mix (2017–2026) — % Owned + Hybrid Share</h2>
+    <p class="note">A video appears in several pairs, so pair counts overstate the evidence. These are patterns from one channel, not proof of cause.</p>
+    <div class="box"><strong>The survivorship trap.</strong> {guide['survivorship']['top_with_money']} of the {guide['survivorship']['top_n']} most-viewed videos since {guide['since']} have a dollar figure in the title, which makes money look like the secret. Head to head, the money title won {pct(w['salience']['win_share'])} of the time. Studying only winners hides the losers that did the same thing.</div>
+    <h2>3. Videos with and without brands</h2>
+    <table>
+      <thead><tr><th>Kind of video</th><th class="num">Videos</th><th class="num">Typical score</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>Own brand only</td><td class="num">{cls['owned_venture']['count']}</td><td class="num">{score(cls['owned_venture']['med_rpi'])}</td><td>Close to typical</td></tr>
+        <tr><td>Sponsor only</td><td class="num">{cls['paid_sponsor']['count']}</td><td class="num">{score(cls['paid_sponsor']['med_rpi'])}</td><td>Close to typical</td></tr>
+        <tr><td>Own brand and a sponsor</td><td class="num">{cls['hybrid']['count']}</td><td class="num">{score(cls['hybrid']['med_rpi'])}</td><td>Mostly recent videos</td></tr>
+        <tr><td>No brand found</td><td class="num">{cls['zero_ads']['count']}</td><td class="num">{score(cls['zero_ads']['med_rpi'])}</td><td>Includes the early years</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Brands do not appear to cost these videos views at the median. The groups come from different years and formats, so they are not like for like.</p>
+    <h2>4. Sponsors gave way to own brands</h2>
     {svg_annual_mix(snap['annual'])}
-    <h2>2. High-Scale Hybrid Stacking Examples (3P Sponsor + Owned Venture)</h2>
-    <table>
-      <thead><tr><th>Date</th><th>Video Title</th><th>Stacked Entities</th><th class="num">Views</th><th class="num">RPI</th></tr></thead>
-      <tbody>
-        {''.join(f"<tr><td class='mono'>{h['upload_date']}</td><td>{html.escape(h['title'][:36])}</td><td class='mono' style='font-size:7.5pt;'>{html.escape(h['entities'])}</td><td class='num'>{fmt_compact(h['view_count'])}</td><td class='num'>{h['rpi_views']:.2f}x</td></tr>" for h in snap['hybrids'][:6])}
-      </tbody>
-    </table>
+    {LEGEND}
+    <h2>5. The money behind it</h2>
+    {MONEY_TABLE}
     <div class="worksheet">
-      <h3>How to Use This in Your Work — Sponsor-to-Equity Transition Checklist</h3>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Observed:</strong> Own-brand mentions became far more common from 2024, often alongside a sponsor.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Not observed:</strong> Production cost recovery, margins or sales. Check those before copying the mix.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Question to ask:</strong> What would each slot earn from a sponsor versus your own product?</span></div>
+      <h3>What this research cannot tell you</h3>
+      <div class="check-item"><span class="checkbox"></span><span>Nothing here was a randomised test, so every result is a pattern, not a cause.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Views are a snapshot from when the data was collected; titles and thumbnails may have changed since upload.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>The data has no sales, so it cannot say which videos sold anything.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>It is one channel. The patterns may not hold for yours.</span></div>
     </div>
     """
 
-    # 6. Discovered Kit 06
+    # Brief 5
+    e17, e22 = eras["2017"], eras["2022–23"]
+    kits["sponsor-to-owned-brand-replacement"] = f"""
+    <p class="lede">In 2017 every brand in a MrBeast video belonged to someone else. By 2024–26, {pct(recent['share'])} of uploads promoted one of his own businesses, often alongside a paying sponsor. Selling your own product in the slot a sponsor used to buy is the shift that turned a channel into a company.</p>
+    <div class="kpi-grid">
+      <div class="kpi-cell"><div class="kpi-label">Own brand, 2017</div><div class="kpi-val">{pct(e17['share'])}</div><div class="kpi-sub">{e17['n']} uploads</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Own brand, 2022–23</div><div class="kpi-val">{pct(e22['share'])}</div><div class="kpi-sub">{e22['own']} of {e22['n']} uploads</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Own brand, 2024–26</div><div class="kpi-val">{pct(recent['share'])}</div><div class="kpi-sub">{recent['own']} of {recent['n']} uploads</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Own brand plus sponsor</div><div class="kpi-val">{recent['hybrid']}</div><div class="kpi-sub">Videos in 2024–26</div></div>
+    </div>
+    <h2>Year by year</h2>
+    {svg_annual_mix(snap['annual'])}
+    {LEGEND}
+    <h2>Videos carrying both a sponsor and an own brand</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Video</th><th>Brands</th><th class="num">Views</th><th class="num">Score</th></tr></thead>
+      <tbody>
+        {''.join(f"<tr><td>{h['upload_date']}</td><td>{html.escape(h['title'][:40])}</td><td style='font-size:8pt;'>{html.escape(h['entities'])}</td><td class='num'>{fmt_compact(h['view_count'])}</td><td class='num'>{score(h['rpi_views'])}</td></tr>" for h in snap['hybrids'][:6])}
+      </tbody>
+    </table>
+    <div class="worksheet">
+      <h3>Worksheet: should your next slot sell a sponsor or your own product?</h3>
+      <div class="check-item"><span class="checkbox"></span><span>What a sponsor would pay for the slot: <span class="blank"></span></span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Profit you'd expect from your own product in the same slot (orders × profit per order): <span class="blank"></span></span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Does the product keep selling after the video, in shops or as repeat orders? Sponsor money stops when the video ends.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Can one video carry both? Here, {recent['hybrid']} recent videos did.</span></div>
+    </div>
+    """
+
+    # Brief 6
     cases = "".join(
-        f"<tr><td class='mono'>{ex['entity_name']}</td><td>{html.escape(ex['title'][:46])}</td>"
-        f"<td class='num'>{fmt_ts(ex['start_sec'])}</td><td class='num'>{ex['rpi_views']:.2f}x</td></tr>"
+        f"<tr><td>{html.escape(ex['entity_name'])}</td><td>{html.escape(ex['title'][:46])}</td>"
+        f"<td class='num'>{fmt_ts(ex['start_sec'])}</td><td class='num'>{score(ex['rpi_views'])}</td></tr>"
         for ex in pre_roll["top"]
     )
-    kit6_body = f"""
+    kits["mid-roll-native-retention-arbitrage"] = f"""
+    <p class="lede">Videos that mention a brand in the first 45 seconds score {score(pre_roll['med_rpi'])} against the uploads around them. “Early ads kill views” is the obvious headline, and this project first presented it that way. It rests on {pre_roll['count']} videos. Here is why it doesn't hold, and five questions that catch the same mistake anywhere.</p>
     <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">Early mentions</div><div class="kpi-val">{pre_roll['count']}</div><div class="kpi-sub">Videos, 0–45s</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Their median</div><div class="kpi-val">{pre_roll['med_rpi']:.3f}x</div><div class="kpi-sub">Versus neighbours</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Mid-roll mentions</div><div class="kpi-val">{mid_roll['count']}</div><div class="kpi-sub">Placements</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Their median</div><div class="kpi-val">{mid_roll['med_rpi']:.3f}x</div><div class="kpi-sub">Versus neighbours</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Early mentions</div><div class="kpi-val">{pre_roll['count']}</div><div class="kpi-sub">Videos, first 45 seconds</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Their typical score</div><div class="kpi-val">{score(pre_roll['med_rpi'])}</div><div class="kpi-sub">Against neighbours</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Middle-of-video mentions</div><div class="kpi-val">{mid_roll['count']}</div><div class="kpi-sub">Placements</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Their typical score</div><div class="kpi-val">{score(mid_roll['med_rpi'])}</div><div class="kpi-sub">Against neighbours</div></div>
     </div>
-    <h2>1. A tempting conclusion, taken apart</h2>
-    <p style="font-size:9pt;">"Early ads halve your views" looks obvious from these medians. It does not follow. The early group is tiny, it is concentrated in a few years and formats, nobody assigned placement at random, and much of a view count is decided by the click, before an ad is heard.</p>
-    <h2>2. Early-mention videos (largest by views)</h2>
+    <h2>Why the headline falls apart</h2>
+    <p>The early group is tiny. Several are 2017 giveaways paid for by the sponsor, so the ad, the format and the year all arrive together. Nobody assigned placement at random. And most of a view count is decided by the click, before anyone hears an ad.</p>
+    <h2>The early-mention videos</h2>
     <table>
-      <thead><tr><th>Brand</th><th>Video</th><th class="num">Start</th><th class="num">Score</th></tr></thead>
+      <thead><tr><th>Brand</th><th>Video</th><th class="num">Starts at</th><th class="num">Score</th></tr></thead>
       <tbody>{cases}</tbody>
     </table>
     <div class="worksheet">
@@ -554,57 +636,58 @@ def build_all_kits(snap: dict[str, Any]) -> list[tuple[str, str]]:
       <div class="check-item"><span class="checkbox"></span><span>Did the groups come from the same period?</span></div>
       <div class="check-item"><span class="checkbox"></span><span>Did something else differ between them?</span></div>
       <div class="check-item"><span class="checkbox"></span><span>Could the cause run the other way?</span></div>
-      <div class="check-item"><span class="checkbox"></span><span>What experiment would settle it?</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>What test would settle it?</span></div>
     </div>
     """
 
-    # 7. Discovered Kit 07
-    kit7_body = f"""
+    # Brief 7
+    kits["outbound-funnel-utm-attribution-audit"] = f"""
+    <p class="lede">A video is only half of the sale. The description underneath decides where an interested viewer goes next and whether anyone can tell the video sent them. This brief reads {snap['total_links']:,} links across {snap['total_videos']} descriptions to show how the channel lays them out and tracks them.</p>
     <div class="kpi-grid">
-      <div class="kpi-cell"><div class="kpi-label">Audited Outbound Links</div><div class="kpi-val">{snap['total_links']:,}</div><div class="kpi-sub">Across 808 descriptions</div></div>
-      <div class="kpi-cell"><div class="kpi-label">UTM / Affiliate Links</div><div class="kpi-val">{snap['utm_links']}</div><div class="kpi-sub">12.2% tracked directly</div></div>
-      <div class="kpi-cell"><div class="kpi-label">bit.ly Shortlinks</div><div class="kpi-val">559</div><div class="kpi-sub">Primary redirect layer</div></div>
-      <div class="kpi-cell"><div class="kpi-label">Footer Standardization</div><div class="kpi-val">442</div><div class="kpi-sub">mrbeast.store + viewstats</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Links in descriptions</div><div class="kpi-val">{snap['total_links']:,}</div><div class="kpi-sub">Across {snap['total_videos']} videos</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Links with tracking tags</div><div class="kpi-val">{snap['utm_links']}</div><div class="kpi-sub">{snap['utm_links']/max(snap['total_links'],1)*100:.0f}% of all links</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Short links (bit.ly)</div><div class="kpi-val">{bitly}</div><div class="kpi-sub">Shortened links</div></div>
+      <div class="kpi-cell"><div class="kpi-label">Own shop links</div><div class="kpi-val">{dict(snap['top_domains']).get('mrbeast.store', 0)}</div><div class="kpi-sub">mrbeast.store</div></div>
     </div>
-    <h2>1. Top Outbound Domains Across 808 Descriptions</h2>
+    <h2>Where the links go</h2>
     <table>
-      <thead><tr><th>Domain</th><th class="num">Appearances</th><th>Funnel Role</th></tr></thead>
+      <thead><tr><th>Site</th><th class="num">Links</th><th>What it is for</th></tr></thead>
       <tbody>
-        {''.join(f"<tr><td class='mono'>{html.escape(dom)}</td><td class='num'>{cnt}</td><td style='font-size:8pt;'>{'Redirect / campaign shortlink' if 'bit.ly' in dom else 'Owned SaaS / Merch footer' if dom in ('mrbeast.store','viewstats.com','mrbeastjobs.com') else 'External partner / social destination'}</td></tr>" for dom, cnt in snap['top_domains'][:10])}
+        {''.join(f"<tr><td>{html.escape(dom)}</td><td class='num'>{cnt}</td><td>{'Short link that hides and counts the destination' if 'bit.ly' in dom else 'Own shop or software, in the standard footer' if dom in ('mrbeast.store','viewstats.com','mrbeastjobs.com') else 'Music licence credit' if 'music' in dom else 'Social profile or partner'}</td></tr>" for dom, cnt in snap['top_domains'][:10])}
       </tbody>
     </table>
+    <h2>The layout most descriptions follow</h2>
     <div class="box">
-      <div class="mono" style="font-size:8.5pt;font-weight:bold;">OBSERVED 3-ZONE DESCRIPTION ARCHITECTURE</div>
-      <p style="font-size:8.5pt;margin:4px 0 0 0;"><strong>Zone 1 (Top Fold, Lines 1–6):</strong> Campaign-specific CTA + vanity URL (<code>shopify.com/mrbeast</code>, <code>whatnot.com/invite/mrbeast</code>) + standardized <code>*Partner</code> disclosure tag.<br><strong>Zone 2 (Attribution Params):</strong> Explicit UTMs (<code>utm_source=mrbeast&amp;utm_medium=video&amp;utm_campaign=...</code>) or Amazon <code>maas_adg</code> tags.<br><strong>Zone 3 (Global Channel Footer):</strong> Fixed links to <code>mrbeast.store</code>, <code>viewstats.com</code>, and <code>mrbeastjobs.com</code>.</p>
+      <p style="margin:0;"><strong>Top lines:</strong> this video's sponsor or product, a short memorable web address such as shopify.com/mrbeast, and a “Partner” disclosure.</p>
+      <p style="margin:4px 0 0 0;"><strong>Hidden in the link:</strong> tracking tags (utm_source=mrbeast and similar) so the brand can count visits from the video.</p>
+      <p style="margin:4px 0 0 0;"><strong>Bottom:</strong> the same footer on every video, linking to the merch shop, Viewstats and jobs.</p>
     </div>
     <div class="worksheet">
-      <h3>How to Use This in Your Work — Creator Attribution &amp; Landing-Page QA Checklist</h3>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Above-the-Fold Placement:</strong> Place primary sponsor/product link inside the first 2 lines so mobile viewers see it before tapping "...more".</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Dual Vanity + UTM Rule:</strong> Pair spoken memorable vanity URL (<code>brand.com/creator</code>) with hidden UTM query parameters for dark-social attribution.</span></div>
-      <div class="check-item"><span class="checkbox"></span><span><strong>Footer Hygiene:</strong> Separate permanent owned-ecosystem links (SaaS/Merch) below a clear divider so active campaign CTR is never cannibalized.</span></div>
+      <h3>Checklist for your own video descriptions</h3>
+      <div class="check-item"><span class="checkbox"></span><span>Put the one link that matters in the first two lines, which is all a phone shows before “more”.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Say a short, memorable address out loud, and make the written link carry tracking tags.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Keep permanent links in a footer, below the campaign link, so they don't compete with it.</span></div>
+      <div class="check-item"><span class="checkbox"></span><span>Label paid links clearly. Viewers who feel tricked don't buy twice.</span></div>
     </div>
     """
-
-    return [
-        ("loss-leader-attention-arbitrage-formula", wrap_doc("KIT 01", "CORE KIT", "Spend on the Show, Earn on the Shelf", "D2C CAC & Retail Velocity Formula + Unit Economics Worksheet", kit1_body)),
-        ("45-second-hook-placement-blueprint", wrap_doc("KIT 02", "CORE KIT", "Placement Timing: What the Archive Shows", "Where brand mentions sit, and what the data can and cannot say", kit2_body)),
-        ("creator-to-holding-company-moat", wrap_doc("KIT 03", "CORE KIT", "Creator-to-Holding-Company Moat Playbook", "Portfolio Architecture & Distribution Diligence Rubric", kit3_body)),
-        ("808-video-empirical-executive-monograph", wrap_doc("KIT 04", "CORE KIT", "The 808-Video Empirical Executive Monograph", "Complete Research Report Stamped with Methodology, RPI Normalization & Attribution", kit4_body)),
-        ("sponsor-to-owned-brand-replacement", wrap_doc("KIT 05", "DISCOVERED EMPIRICAL KIT", "The Sponsor-to-Owned-Brand Replacement Playbook (2017–2026)", "Empirical Transition from 3P Reads to 53.6% Owned+Hybrid Integration Density", kit5_body)),
-        ("mid-roll-native-retention-arbitrage", wrap_doc("KIT 06", "DISCOVERED EMPIRICAL KIT", "The Early-Ad Myth: A Teardown", "How a confident conclusion falls apart on a small sample", kit6_body)),
-        ("outbound-funnel-utm-attribution-audit", wrap_doc("KIT 07", "DISCOVERED EMPIRICAL KIT", "Outbound Funnel, Vanity Redirect & UTM Attribution Audit", "Reverse-Engineering 4,748 Description Links, 581 UTMs & *Partner Tags", kit7_body)),
-    ]
+    return kits
 
 
 def main() -> None:
     KITS_DIR.mkdir(parents=True, exist_ok=True)
     snap = collect_snapshot()
-    docs = build_all_kits(snap)
+    from fastapi.testclient import TestClient
+
+    from backend.main import app
+
+    guide = TestClient(app).get("/api/field-guide").json()
+    docs = build_all_kits(snap, guide)
 
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME_PATH, headless=True)
         page = browser.new_page()
-        for slug, html_doc in docs:
+        for slug, body in docs.items():
+            html_doc = wrap_doc(slug, body)
             out_path = KITS_DIR / f"{slug}.pdf"
             page.set_content(html_doc, wait_until="load")
             page.pdf(

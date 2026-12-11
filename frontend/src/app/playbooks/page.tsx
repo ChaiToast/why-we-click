@@ -31,10 +31,11 @@ export default function PlaybooksPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-4">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-              Printable briefs and worksheets
+              Free PDF briefs for marketers and founders
             </h1>
-            <p className="text-sm text-inkMuted mt-2 max-w-3xl">
-              Short PDF briefs built from the archive, each with a worksheet. Where the data cannot support a conclusion, they say so.
+            <p className="text-inkMuted mt-2 max-w-3xl">
+              Seven short briefs built from the data, each with a worksheet you can fill in for
+              your own product or channel. Where the data cannot support a conclusion, they say so.
             </p>
           </div>
           <span className="tabular-nums text-xs border border-ink bg-paper px-3 py-1.5 shrink-0">
@@ -78,7 +79,7 @@ export default function PlaybooksPage() {
 
                   <div className="flex items-start gap-1.5 tabular-nums text-[13px] text-ink">
                     <FileCheck2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-accentZero" />
-                    <span>Worksheet: {kit.worksheetTitle}</span>
+                    <span>{kit.worksheetTitle}</span>
                   </div>
                 </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React, { createContext, useCallback, useContext, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 export type PersonaLens = "founders" | "vcs" | "operators";
 
@@ -53,26 +53,28 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
-  const rawLens = searchParams.get("lens");
-  const lens: PersonaLens =
-    rawLens === "vcs" || rawLens === "operators" || rawLens === "founders"
-      ? rawLens
-      : "founders";
+  // Read ?lens= after the first render, so every page can be prerendered as plain HTML
+  // (useSearchParams would make the static build render only a loading message).
+  const [lens, setLensState] = useState<PersonaLens>("founders");
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("lens");
+    if (raw === "vcs" || raw === "operators" || raw === "founders") setLensState(raw);
+  }, [pathname]);
 
   const [drawerVideoId, setDrawerVideoId] = useState<string | null>(null);
   const [drawerTargetSec, setDrawerTargetSec] = useState<number>(0);
 
   const setLens = useCallback(
     (next: PersonaLens) => {
-      const params = new URLSearchParams(searchParams.toString());
+      setLensState(next);
+      const params = new URLSearchParams(window.location.search);
       params.set("lens", next);
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     },
-    [pathname, router, searchParams]
+    [pathname, router]
   );
 
   const openDrawer = useCallback((videoId: string, targetSec = 0) => {

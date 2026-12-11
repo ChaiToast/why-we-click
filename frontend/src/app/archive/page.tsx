@@ -107,8 +107,12 @@ export default function ArchiveLedgerPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold mt-1">
-              All 808 videos
+              All 808 MrBeast videos, searchable and scored
             </h1>
+            <p className="text-inkMuted mt-2 max-w-3xl">
+              Filter by year, by how a video did against the uploads around it, or by the kind of
+              brand deal inside it. Open any video to see its numbers.
+            </p>
           </div>
           <button
             onClick={resetFilters}

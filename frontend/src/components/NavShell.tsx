@@ -6,14 +6,16 @@ import { useState } from "react";
 import { Search, X } from "lucide-react";
 import { apiFetch, formatTimestamp, SearchHit, HAS_TRANSCRIPTS } from "@/lib/api";
 import { useAppContext } from "@/lib/lens";
+import { REPO_URL } from "@/lib/site";
 
 const NAV_ITEMS = [
   { href: "/", label: "Play" },
   { href: "/field-guide", label: "Field guide" },
+  { href: "/money", label: "Money" },
+  { href: "/ventures", label: "Businesses" },
   { href: "/data", label: "Data lab" },
-  { href: "/ventures", label: "Ventures" },
   { href: "/archive", label: "All videos" },
-  { href: "/playbooks", label: "Briefs" },
+  { href: "/playbooks", label: "PDF briefs" },
 ];
 
 export function NavShell({ children }: { children: React.ReactNode }) {
@@ -136,9 +138,10 @@ export function NavShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-2 max-w-prose">
             <p className="font-display text-lg font-bold text-ink">About the numbers</p>
             <p>
-              808 uploads from the @MrBeast channel, 753 with transcripts. A video&apos;s score is its
-              views divided by the median of the 10 uploads around it, so 1.0 means typical for its
-              time. Views are a snapshot from when the data was collected.
+              808 uploads from the @MrBeast channel. A video&apos;s score is its views divided by the
+              median of the 10 uploads around it, so 1.0 means typical for its time and 1.25 or more
+              means it beat its neighbours. Views are a snapshot from when the data was collected.
+              Revenue figures come from published reporting and are labelled with their source.
             </p>
             <p>
               Unofficial research project. Not affiliated with or endorsed by MrBeast or Beast
@@ -146,10 +149,12 @@ export function NavShell({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div className="space-y-2 max-w-prose md:justify-self-end">
-            <p className="font-display text-lg font-bold text-ink">Work with me</p>
+            <p className="font-display text-lg font-bold text-ink">Who made this</p>
             <p>
-              Built as a case study in distribution and consumer behaviour. Open to
-              Entrepreneur-in-Residence, Growth PM and Brand Strategy roles.
+              An independent case study in attention, distribution and consumer behaviour. The
+              code and method are{" "}
+              <a href={REPO_URL} className="underline hover:text-ink">open on GitHub</a>. I&apos;m
+              open to Entrepreneur-in-Residence, Growth PM and Brand Strategy roles.
             </p>
           </div>
         </div>

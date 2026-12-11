@@ -1,0 +1,15 @@
+# Why We Click
+
+> An independent, data-backed study of 808 uploads on the @MrBeast YouTube channel: which title patterns beat the videos released around them, which popular lessons are survivorship bias, and how the videos fund the businesses behind them. Not affiliated with MrBeast or Beast Industries.
+
+Method: a video's score is its views divided by the median views of the 10 uploads around it (1.0 = typical; 1.25+ = beat its neighbours). Head-to-head comparisons pair videos from the same channel uploaded within 45 days of each other, since 2018, with at least a 35% gap in views. These are patterns from one channel, not proof of cause.
+
+## Pages
+
+- [Home and game](/): guess which of two videos got more views; headline findings and FAQ.
+- [Field guide](/field-guide/): nine ideas from psychology and behavioural economics (anchoring, the curiosity gap, salience, reciprocity, helping and the identifiable victim, mere exposure, parasocial trust, survivorship bias, confounding), each tested on the data.
+- [Money](/money/): Beast Industries' reported 2024 revenue and losses, with sources, and what they teach about markets and customer acquisition.
+- [Businesses](/ventures/): Feastables, Lunchly, Beast Games, Beast Mobile, Viewstats and other ventures, with the videos that promoted them.
+- [Data lab](/data/): every upload plotted against its neighbours; sponsored versus own-brand videos; a unit economics simulator.
+- [All videos](/archive/): searchable list of the 808 uploads with scores.
+- [PDF briefs](/playbooks/): short briefs with worksheets.

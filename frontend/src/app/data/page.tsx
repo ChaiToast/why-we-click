@@ -1,5 +1,6 @@
 "use client";
 
+import { LOAD_HINT } from "@/lib/site";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Filter } from "lucide-react";
@@ -67,7 +68,7 @@ export default function DataLabPage() {
   if (error) {
     return (
       <div className="border border-accentOwned bg-white p-6 tabular-nums text-xs text-accentOwned">
-        The data could not load ({error}). Start the API on port 8000 and refresh.
+        The data could not load ({error}). {LOAD_HINT}
       </div>
     );
   }
@@ -89,7 +90,6 @@ export default function DataLabPage() {
   return (
     <div className="space-y-6">
       <section className="space-y-4">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight">Data lab</h1>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Choose a view">
           <span className="text-inkMuted">I am here as</span>
           {(["founders", "vcs", "operators"] as PersonaLens[]).map((key) => (

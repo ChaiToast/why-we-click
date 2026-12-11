@@ -214,12 +214,12 @@ export function Game() {
     <section className="on-stage rounded-3xl bg-stage text-white p-5 sm:p-8 space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">
+          <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">
             Which one got more views?
-          </h1>
+          </h2>
           <p className="text-lg text-white/85 max-w-prose">
-            Two real MrBeast uploads from the same few weeks. Go with your gut, then see what your
-            gut was reacting to.
+            Two real MrBeast uploads from the same few weeks. Pick the one you think won, then see
+            which patterns in the titles pointed to it.
           </p>
         </div>
         {game && !done && (
@@ -237,14 +237,13 @@ export function Game() {
 
       {error && (
         <p className="rounded-xl bg-white text-ink p-5">
-          The game could not load ({error}). Start the API on port 8000, then{" "}
+          The game could not load ({error}).{" "}
           <button onClick={deal} className="underline font-semibold text-stage">
-            try again
+            Try again
           </button>
-          .
         </p>
       )}
-      {!game && !error && <p className="py-24 text-center text-white/80">Dealing…</p>}
+      {!game && !error && <p className="py-24 text-center text-white/80">Picking eight pairs of videos…</p>}
       {game && game.rounds.length === 0 && (
         <p className="py-24 text-center text-white/80">
           There are not enough videos to make pairs yet. Run the ingestion scripts first.

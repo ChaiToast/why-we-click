@@ -8,6 +8,7 @@ import { StripPlot } from "@/components/StripPlot";
 import { apiFetch, FieldGuideData, ShareStats } from "@/lib/api";
 import { Concept, CONCEPTS, pct } from "@/lib/concepts";
 import { useAppContext } from "@/lib/lens";
+import { LOAD_HINT } from "@/lib/site";
 
 const SHARE_CONCEPTS = ["contrast", "curiosity", "salience", "reciprocity", "helping", "exposure"];
 
@@ -157,7 +158,7 @@ export default function FieldGuidePage() {
   if (error) {
     return (
       <p className="bg-white rounded-xl border border-accentOwned p-6">
-        The Field Guide could not load ({error}). Start the API on port 8000 and refresh.
+        The field guide could not load ({error}). {LOAD_HINT}
       </p>
     );
   }
@@ -165,16 +166,12 @@ export default function FieldGuidePage() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-4">
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
-          Nine ways your brain reads a thumbnail, a price and a statistic
-        </h1>
-        <p className="text-lg max-w-prose">
-          Guess first, then see what {data.baseline.n} videos since {data.since} actually did.
-          Guessing before you look is the quickest way to find out what you assumed.
+      <div className="space-y-2">
+        <p className="max-w-prose text-inkMuted">
+          The numbers below come from {data.baseline.n} videos uploaded since {data.since}.
         </p>
         <EvidenceKey />
-      </header>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr] items-start">
         <nav aria-label="Ideas" className="hidden lg:block sticky top-24 space-y-1">
