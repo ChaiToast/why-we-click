@@ -1,0 +1,512 @@
+{
+  "ventures": [
+    {
+      "slug": "feastables",
+      "name": "Feastables",
+      "category": "cpg",
+      "ownership_type": "owned",
+      "launch_date": "2022-01-29",
+      "status": "Active — Core CPG Growth Engine",
+      "summary": "Better-for-you chocolate and snack CPG brand founded by Jimmy Donaldson (MrBeast) and Jim Murray. Pivoted from direct-to-consumer sweepstakes launch into national omnichannel retail (Walmart, Target, 7-Eleven, Kroger, international) and reformulated in Feb 2024 to compete head-to-head with Hershey's.",
+      "keywords": [
+        "feastables",
+        "mrbeast bar",
+        "mr beast bar",
+        "deez nutz",
+        "karl gummies",
+        "chocolate factory",
+        "feastables.com"
+      ],
+      "domains": ["feastables.com", "shopmrbeast.com"],
+      "key_metrics": {
+        "2022_launch_revenue": "$10M in first 72 hours",
+        "2023_revenue": "~$250M+ reported run-rate",
+        "2024_revenue_reported": "~$250M-$500M global retail footprint",
+        "retail_doors": "25,000+ North America & global doors"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Feastables",
+        "https://feastables.com"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2022-01-29",
+          "event_type": "launch",
+          "reported_metric": "$10M sales in 72h; 1M+ bars sold",
+          "source_url": "https://en.wikipedia.org/wiki/Feastables",
+          "summary": "Feastables launched online with a Wonka-style Golden Ticket sweepstakes tied to a $500K chocolate factory video giveaway."
+        },
+        {
+          "date": "2022-10-01",
+          "event_type": "retail_expansion",
+          "reported_metric": "4,700+ Walmart locations",
+          "source_url": "https://en.wikipedia.org/wiki/Feastables",
+          "summary": "Feastables expanded nationwide into Walmart stores across the United States."
+        },
+        {
+          "date": "2023-03-01",
+          "event_type": "retail_expansion",
+          "reported_metric": "Target, 7-Eleven, Albertsons, Kroger",
+          "source_url": "https://en.wikipedia.org/wiki/Feastables",
+          "summary": "Expanded into Target, 7-Eleven, and major grocery chains following viral shelf-restocking shorts and main-channel integrations."
+        },
+        {
+          "date": "2024-02-17",
+          "event_type": "relaunch",
+          "reported_metric": "Complete formula & packaging overhaul",
+          "source_url": "https://en.wikipedia.org/wiki/Feastables",
+          "summary": "Feastables relaunched with smooth milk chocolate reformulation, Fairtrade cocoa sourcing, and new packaging positioned directly against Hershey's."
+        }
+      ]
+    },
+    {
+      "slug": "lunchly",
+      "name": "Lunchly",
+      "category": "cpg",
+      "ownership_type": "partnership",
+      "launch_date": "2024-09-16",
+      "status": "Active — Joint Venture (Beast Industries / Prime / Talkshoplive)",
+      "summary": "Ready-to-eat grab-and-go snack meal kit launched jointly by MrBeast (Feastables), Logan Paul, and KSI (Prime Hydration) as a direct challenger to Kraft Heinz's Lunchables.",
+      "keywords": ["lunchly", "lunchly.com", "get lunchly"],
+      "domains": ["lunchly.com"],
+      "key_metrics": {
+        "launch_distribution": "Kroger, Walmart, Target nationwide",
+        "bundle_mechanics": "Includes Feastables bar + Prime Hydration bottle"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Lunchly"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2024-09-16",
+          "event_type": "launch",
+          "reported_metric": "3 SKUs (Turkey Stack 'Ems, Fiesta Nachos, Pizza)",
+          "source_url": "https://en.wikipedia.org/wiki/Lunchly",
+          "summary": "MrBeast, Logan Paul, and KSI announced Lunchly as a 'healthier' Lunchables competitor bundling Feastables and Prime."
+        }
+      ]
+    },
+    {
+      "slug": "viewstats",
+      "name": "Viewstats",
+      "category": "media_software",
+      "ownership_type": "owned",
+      "launch_date": "2024-05-01",
+      "status": "Active — Creator SaaS Platform",
+      "summary": "YouTube analytics, thumbnail A/B testing, outlier discovery, and creator intelligence SaaS built internally by MrBeast's analytics team (Chucky Appleby & Jimmy Donaldson) and commercialized to all creators.",
+      "keywords": ["viewstats", "viewstats.com", "chucky", "outlier tool"],
+      "domains": ["viewstats.com"],
+      "key_metrics": {
+        "model": "Freemium + Pro SaaS subscription ($19-$50/mo tiers)",
+        "internal_origin": "Productized internal MrBeast channel optimization tooling"
+      },
+      "source_urls": [
+        "https://www.viewstats.com"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2024-05-01",
+          "event_type": "launch",
+          "reported_metric": "Public beta launch",
+          "source_url": "https://www.viewstats.com",
+          "summary": "Viewstats opened public beta offering YouTube channel tracking, thumbnail search, and outlier performance scoring."
+        },
+        {
+          "date": "2024-11-01",
+          "event_type": "milestone",
+          "reported_metric": "Viewstats Pro SaaS tier",
+          "source_url": "https://www.viewstats.com",
+          "summary": "Rolled out Viewstats Pro with AI thumbnail research, A/B analytics, and creator alerts."
+        }
+      ]
+    },
+    {
+      "slug": "beast_games",
+      "name": "Beast Games",
+      "category": "media_software",
+      "ownership_type": "owned",
+      "launch_date": "2024-12-19",
+      "status": "Active — Amazon Prime Video Franchise (Seasons 1-3)",
+      "summary": "1,000-contestant competition series on Amazon Prime Video competing for a $5M-$10M grand prize. Operated as a massive top-of-funnel tentpole driving Amazon Prime signups and Beast Industries cross-promotions.",
+      "keywords": ["beast games", "beastgames", "prime video"],
+      "domains": ["beastgames.com", "primevideo.com"],
+      "key_metrics": {
+        "season_1_budget": "~$100M+ production budget",
+        "season_1_viewers": "50M+ viewers in first 25 days",
+        "renewal": "Renewed for Seasons 2 & 3 on Prime Video"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Beast_Games"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2024-03-18",
+          "event_type": "partnership",
+          "reported_metric": "$100M+ Amazon MGM Studios deal",
+          "source_url": "https://en.wikipedia.org/wiki/Beast_Games",
+          "summary": "Amazon MGM Studios ordered Beast Games with 1,000 contestants and a record $5M cash prize."
+        },
+        {
+          "date": "2024-12-19",
+          "event_type": "launch",
+          "reported_metric": "#1 Prime Video series in 80+ countries",
+          "source_url": "https://en.wikipedia.org/wiki/Beast_Games",
+          "summary": "Beast Games Season 1 premiered on Amazon Prime Video alongside a companion YouTube qualifier upload."
+        },
+        {
+          "date": "2025-01-16",
+          "event_type": "streaming_record",
+          "reported_metric": "50M+ viewers in 25 days",
+          "source_url": "https://en.wikipedia.org/wiki/Beast_Games",
+          "summary": "Amazon announced Beast Games became its most-watched unscripted show ever with 50M+ viewers in 25 days."
+        },
+        {
+          "date": "2025-05-12",
+          "event_type": "milestone",
+          "reported_metric": "Multi-season renewal (Seasons 2 & 3)",
+          "source_url": "https://en.wikipedia.org/wiki/Beast_Games",
+          "summary": "Amazon Prime Video officially renewed Beast Games for Seasons 2 and 3."
+        }
+      ]
+    },
+    {
+      "slug": "beast_lab",
+      "name": "Beast Lab",
+      "category": "media_software",
+      "ownership_type": "partnership",
+      "launch_date": "2023-09-01",
+      "status": "Active — Licensed Toy Line (Moose Toys)",
+      "summary": "Interactive toy line co-created by MrBeast and Moose Toys featuring Bio-Mist Shark Creator playsets and collectible action figures (MrBeast Lab).",
+      "keywords": ["beast lab", "mrbeast lab", "moose toys", "swarms", "mutators"],
+      "domains": ["mrbeastlab.com", "moosetoys.com"],
+      "key_metrics": {
+        "partner": "Moose Toys",
+        "retailers": "Walmart, Target, Amazon, Smyth's"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/MrBeast"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2023-09-01",
+          "event_type": "launch",
+          "reported_metric": "Global toy launch with Moose Toys",
+          "source_url": "https://en.wikipedia.org/wiki/MrBeast",
+          "summary": "Launched Beast Lab interactive shark playsets globally with Moose Toys across mass retail."
+        }
+      ]
+    },
+    {
+      "slug": "mrbeast_burger",
+      "name": "MrBeast Burger",
+      "category": "cpg",
+      "ownership_type": "partnership",
+      "launch_date": "2020-12-19",
+      "status": "Disputed / Winding Down (Litigation with Virtual Dining Concepts)",
+      "summary": "Virtual ghost-kitchen restaurant chain launched via Virtual Dining Concepts (VDC) and promoted via a viral 'Free Bank / Free Drive-Thru' video. Scaled to 1,700+ ghost kitchens before MrBeast sued VDC over quality control in 2023.",
+      "keywords": ["mrbeast burger", "mr beast burger", "beast burger", "mrbeastburger"],
+      "domains": ["mrbeastburger.com"],
+      "key_metrics": {
+        "launch_app_rank": "#1 free app on Apple App Store",
+        "peak_locations": "1,700+ ghost kitchens; 1 brick-and-mortar at American Dream Mall"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/MrBeast_Burger"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2020-12-19",
+          "event_type": "launch",
+          "reported_metric": "300 virtual locations; #1 iOS App",
+          "source_url": "https://en.wikipedia.org/wiki/MrBeast_Burger",
+          "summary": "MrBeast Burger launched nationwide via Virtual Dining Concepts alongside a viral pop-up drive-thru giveaway video."
+        },
+        {
+          "date": "2022-09-04",
+          "event_type": "milestone",
+          "reported_metric": "10,000+ attendees at American Dream Mall",
+          "source_url": "https://en.wikipedia.org/wiki/MrBeast_Burger",
+          "summary": "Opened first physical MrBeast Burger restaurant at American Dream Mall in New Jersey."
+        },
+        {
+          "date": "2023-07-31",
+          "event_type": "controversy",
+          "reported_metric": "Federal lawsuit vs. Virtual Dining Concepts",
+          "source_url": "https://en.wikipedia.org/wiki/MrBeast_Burger",
+          "summary": "MrBeast filed suit to terminate MrBeast Burger partnership citing inconsistent ghost-kitchen food quality harming brand equity."
+        }
+      ]
+    },
+    {
+      "slug": "step",
+      "name": "Step",
+      "category": "fintech_telecom",
+      "ownership_type": "acquisition",
+      "launch_date": "2026-02-01",
+      "status": "Acquired by Beast Industries (Feb 2026)",
+      "summary": "Teen & young-adult banking, credit-building, and financial literacy fintech app (previously backed by Coatue, Stripe, Charli D'Amelio). Acquired by Beast Industries in February 2026 to monetize MrBeast's Gen-Z/Gen-Alpha audience in financial services.",
+      "keywords": ["step app", "step.com", "step card", "step mobile", "beast financial"],
+      "domains": ["step.com"],
+      "key_metrics": {
+        "acquisition_date": "February 2026",
+        "user_base": "7M+ registered users prior to acquisition"
+      },
+      "source_urls": [
+        "https://step.com"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2026-02-09",
+          "event_type": "acquisition",
+          "reported_metric": "Acquired by Beast Industries; 7M+ users",
+          "source_url": "https://step.com",
+          "summary": "Beast Industries acquired teen fintech platform Step to build a vertically integrated consumer financial services vertical."
+        }
+      ]
+    },
+    {
+      "slug": "beast_mobile",
+      "name": "Beast Mobile",
+      "category": "fintech_telecom",
+      "ownership_type": "owned",
+      "launch_date": "2025-01-01",
+      "status": "Announced / Telecom MVNO Initiative",
+      "summary": "Beast Industries wireless telecom / MVNO venture disclosed in Beast Industries investor materials and trademark filings targeting creator-led mobile distribution.",
+      "keywords": ["beast mobile", "beastmobile", "mrbeast mobile", "beast wireless"],
+      "domains": ["beastmobile.com"],
+      "key_metrics": {
+        "model": "MVNO recurring telecom subscription"
+      },
+      "source_urls": [],
+      "seed_milestones": [
+        {
+          "date": "2025-06-01",
+          "event_type": "milestone",
+          "reported_metric": "Beast Mobile MVNO roadmap disclosed",
+          "source_url": "https://en.wikipedia.org/wiki/MrBeast",
+          "summary": "Beast Industries investor deck and filings outlined Beast Mobile wireless service as a recurring-revenue pillar."
+        }
+      ]
+    },
+    {
+      "slug": "team_trees",
+      "name": "Team Trees",
+      "category": "philanthropy",
+      "ownership_type": "owned",
+      "launch_date": "2019-10-25",
+      "status": "Completed Campaign ($24M+ / 24M+ Trees)",
+      "summary": "Creator-led environmental fundraising campaign founded by MrBeast and Mark Rober with the Arbor Day Foundation ($1 = 1 tree planted).",
+      "keywords": ["team trees", "teamtrees", "#teamtrees", "20,000,000 trees", "20 million trees"],
+      "domains": ["teamtrees.org"],
+      "key_metrics": {
+        "target": "20,000,000 trees",
+        "raised": "$24M+ total raised"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Team_Trees",
+        "https://teamtrees.org"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2019-10-25",
+          "event_type": "launch",
+          "reported_metric": "20M trees goal launched across 600+ creators",
+          "source_url": "https://en.wikipedia.org/wiki/Team_Trees",
+          "summary": "MrBeast and Mark Rober launched #TeamTrees with synchronized creator uploads to plant 20 million trees."
+        }
+      ]
+    },
+    {
+      "slug": "team_seas",
+      "name": "Team Seas",
+      "category": "philanthropy",
+      "ownership_type": "owned",
+      "launch_date": "2021-10-29",
+      "status": "Completed Campaign (34M+ lbs Trash Removed)",
+      "summary": "Global ocean cleanup fundraiser founded by MrBeast and Mark Rober with Ocean Conservancy and The Ocean Cleanup ($1 = 1 lb trash removed).",
+      "keywords": ["team seas", "teamseas", "#teamseas", "30,000,000 pounds", "30 million pounds"],
+      "domains": ["teamseas.org"],
+      "key_metrics": {
+        "target": "30,000,000 lbs marine trash",
+        "raised": "$33M+ raised"
+      },
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Team_Seas",
+        "https://teamseas.org"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2021-10-29",
+          "event_type": "launch",
+          "reported_metric": "30M lbs goal; $30M raised in 65 days",
+          "source_url": "https://en.wikipedia.org/wiki/Team_Seas",
+          "summary": "Launched #TeamSeas across thousands of creators to fund ocean and river trash interception."
+        }
+      ]
+    },
+    {
+      "slug": "team_water",
+      "name": "Team Water",
+      "category": "philanthropy",
+      "ownership_type": "owned",
+      "launch_date": "2025-08-01",
+      "status": "Active Philanthropic Campaign",
+      "summary": "Clean drinking water fundraising campaign led by MrBeast and Mark Rober following the #TeamTrees and #TeamSeas playbook ($1 = 1 year of clean water).",
+      "keywords": ["team water", "teamwater", "#teamwater"],
+      "domains": ["teamwater.org"],
+      "key_metrics": {
+        "model": "$1 = 1 year of clean water per person"
+      },
+      "source_urls": [
+        "https://teamwater.org"
+      ],
+      "seed_milestones": [
+        {
+          "date": "2025-08-01",
+          "event_type": "launch",
+          "reported_metric": "Clean water creator coalition",
+          "source_url": "https://teamwater.org",
+          "summary": "Launched Team Water creator coalition to fund sustainable clean water infrastructure."
+        }
+      ]
+    },
+    {
+      "slug": "shopmrbeast",
+      "name": "ShopMrBeast (Merch)",
+      "category": "cpg",
+      "ownership_type": "owned",
+      "launch_date": "2018-01-01",
+      "status": "Active — Owned Apparel & Merch Store",
+      "summary": "MrBeast's direct-to-consumer apparel, collectibles, and limited-edition merch storefront (mrbeast.store / shopmrbeast.com).",
+      "keywords": ["shopmrbeast", "mrbeast.store", "mr beast merch", "mrbeast merch"],
+      "domains": ["shopmrbeast.com", "mrbeast.store"],
+      "key_metrics": {
+        "model": "D2C drops & limited-edition creator apparel"
+      },
+      "source_urls": [],
+      "seed_milestones": []
+    }
+  ],
+  "external_sponsors": [
+    {
+      "slug": "honey",
+      "name": "Honey (PayPal)",
+      "keywords": ["joinhoney", "join honey", "honey extension", "gethoney", "honey is a free"],
+      "domains": ["joinhoney.com", "honey.com"]
+    },
+    {
+      "slug": "quidd",
+      "name": "Quidd",
+      "keywords": ["quidd", "quidd app"],
+      "domains": ["quidd.co", "myquidd.com"]
+    },
+    {
+      "slug": "tiktok",
+      "name": "TikTok",
+      "keywords": ["download tiktok", "tiktokpartner"],
+      "domains": ["tiktok.com"]
+    },
+    {
+      "slug": "brawl_stars",
+      "name": "Brawl Stars",
+      "keywords": ["brawl stars", "brawlstars", "supercell"],
+      "domains": ["brawlstars.com", "supercell.com", "brawlstars.onelink.me"]
+    },
+    {
+      "slug": "current",
+      "name": "Current",
+      "keywords": ["current.com", "current app", "current bank", "current card", "download current"],
+      "domains": ["current.com"]
+    },
+    {
+      "slug": "experian",
+      "name": "Experian",
+      "keywords": ["experian", "experian boost"],
+      "domains": ["experian.com"]
+    },
+    {
+      "slug": "zaxbys",
+      "name": "Zaxby's",
+      "keywords": ["zaxby", "zaxbys", "mrbeast box"],
+      "domains": ["zaxbys.com"]
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify",
+      "keywords": ["shopify", "shopify.com/mrbeast", "shopifypartner"],
+      "domains": ["shopify.com"]
+    },
+    {
+      "slug": "stumble_guys",
+      "name": "Stumble Guys",
+      "keywords": ["stumble guys", "stumbleguys"],
+      "domains": ["stumbleguys.com"]
+    },
+    {
+      "slug": "monopoly_go",
+      "name": "Monopoly GO!",
+      "keywords": ["monopoly go", "monopolygo"],
+      "domains": ["monopolygo.com", "scopely.com"]
+    },
+    {
+      "slug": "apex_legends",
+      "name": "Apex Legends / EA",
+      "keywords": ["apex legends", "ea partner"],
+      "domains": ["ea.com"]
+    },
+    {
+      "slug": "samsung",
+      "name": "Samsung",
+      "keywords": ["samsung", "galaxy s", "galaxy z"],
+      "domains": ["samsung.com"]
+    },
+    {
+      "slug": "salesforce",
+      "name": "Salesforce / Slack",
+      "keywords": ["salesforce", "slackpartner", "slack canvas"],
+      "domains": ["salesforce.com", "slack.com"]
+    },
+    {
+      "slug": "whatnot",
+      "name": "Whatnot",
+      "keywords": ["whatnotpartner", "whatnot.com", "download whatnot", "whatnot app"],
+      "domains": ["whatnot.com"]
+    },
+    {
+      "slug": "starbucks",
+      "name": "Starbucks",
+      "keywords": ["starbucks", "starbuckspartner"],
+      "domains": ["starbucks.app.link", "starbucks.com"]
+    },
+    {
+      "slug": "anker",
+      "name": "Anker / Soundcore",
+      "keywords": ["anker", "ankerpartner", "soundcore", "aeroclip"],
+      "domains": ["soundcore.tech", "anker.com"]
+    },
+    {
+      "slug": "function_health",
+      "name": "Function Health",
+      "keywords": ["function health", "functionpartner", "functionhealth.com"],
+      "domains": ["functionhealth.com"]
+    },
+    {
+      "slug": "google_fitbit",
+      "name": "Google / Fitbit",
+      "keywords": ["googlepartner", "fitbit air", "google health awards"],
+      "domains": ["store.google.com"]
+    },
+    {
+      "slug": "call_of_duty",
+      "name": "Call of Duty (Activision)",
+      "keywords": ["codpartner", "modern warfare 4", "mw4-playnow"],
+      "domains": ["a.atvi.com", "callofduty.com"]
+    },
+    {
+      "slug": "ifit",
+      "name": "iFIT",
+      "keywords": ["ifit.com", "transform90"],
+      "domains": ["ifit.com"]
+    }
+  ]
+}

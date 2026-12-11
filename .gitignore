@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Data & artifacts (keep seed JSON, ignore heavy binary dumps/DBs if desired; for local handoff we track structure)
+data/raw/*.vtt
+data/raw/*.json3
+data/raw/*.info.json
+data/gtm_archive.db
+data/gtm_archive.db-wal
+data/gtm_archive.db-shm
+data/chroma_db/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+.static-build/
+dist/
+frontend/.env*.local
+
+# OS / Logs
+.DS_Store
+*.log
